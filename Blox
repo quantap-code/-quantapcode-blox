@@ -1,60 +1,74 @@
--- 🌹 Menu trong suốt + Toggle bằng ảnh 🌹
+-- 🌹 Quantapcode Menu - Terminal Style 🌹
 local Players = game:GetService("Players")
 local lp = Players.LocalPlayer
 
--- ScreenGui
+-- GUI chính
 local gui = Instance.new("ScreenGui", lp:WaitForChild("PlayerGui"))
-gui.Name = "QuantapcodeMenu"
-gui.ResetOnSpawn = false
+gui.Name = "QuantapcodeTerminalMenu"
 
--- Main Frame (menu trong suốt)
+-- Khung menu
 local main = Instance.new("Frame", gui)
-main.Size = UDim2.new(0, 300, 0, 250)
-main.Position = UDim2.new(0.5, -150, 0.5, -125)
-main.BackgroundColor3 = Color4.fromRGB(0, 0, 0)
-main.BackgroundTransparency = 0.3 -- trong suốt
-main.Visible = false
+main.Size = UDim2.new(0, 500, 0, 400)
+main.Position = UDim2.new(0.5, -250, 0.5, -200)
+main.BackgroundColor3 = Color3.fromRGB(0, 0, 0) -- nền đen
+main.BorderSizePixel = 2
+main.BorderColor3 = Color3.fromRGB(0, 255, 0) -- viền xanh neon
+main.Active = true
+main.Draggable = true
 
--- Toggle Button = ảnh
-local toggleImg = Instance.new("ImageButton", gui)
-toggleImg.Size = UDim2.new(0, 50, 0, 50)
-toggleImg.Position = UDim2.new(0, 10, 0, 10)
-toggleImg.BackgroundTransparency = 1
-toggleImg.Image = "rbxassetid://3926305904" -- icon menu
-
--- Bấm vào toggle để mở/ẩn menu
-toggleImg.MouseButton1Click:Connect(function()
-    main.Visible = not main.Visible
-end)
-
--- Tiêu đề menu
+-- Tiêu đề
 local title = Instance.new("TextLabel", main)
 title.Size = UDim2.new(1, 0, 0, 40)
-title.BackgroundTransparency = 1
-title.Text = "🌹 Quantapcode Menu 🌹"
-title.TextColor3 = Color3.fromRGB(255, 255, 255)
-title.Font = Enum.Font.SourceSansBold
+title.Text = "🌹 Quantapcode Terminal Menu 🌹"
+title.Font = Enum.Font.Code
 title.TextSize = 20
+title.TextColor3 = Color3.fromRGB(0, 255, 0) -- xanh lá
+title.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
 
--- Hàm tạo nút
-local function createButton(name, posY, callback)
-    local btn = Instance.new("TextButton", main)
-    btn.Size = UDim2.new(1, -20, 0, 40)
-    btn.Position = UDim2.new(0, 10, 0, posY)
-    btn.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+-- Khung chứa nút
+local content = Instance.new("Frame", main)
+content.Size = UDim2.new(1, -20, 1, -60)
+content.Position = UDim2.new(0, 10, 0, 50)
+content.BackgroundTransparency = 1
+
+-- Hàm tạo nút kiểu terminal
+local yPos = 0
+local function createButton(name, color, callback)
+    local btn = Instance.new("TextButton", content)
+    btn.Size = UDim2.new(1, 0, 0, 40)
+    btn.Position = UDim2.new(0, 0, 0, yPos)
     btn.Text = name
-    btn.TextColor3 = Color3.fromRGB(255, 255, 255)
-    btn.Font = Enum.Font.SourceSansBold
+    btn.Font = Enum.Font.Code
     btn.TextSize = 18
+    btn.TextColor3 = color
+    btn.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+    btn.BorderColor3 = Color3.fromRGB(100, 100, 100)
+
     btn.MouseButton1Click:Connect(callback)
+    yPos = yPos + 45
 end
 
--- 🌸 Các script loadstring (trừ mirinda, lemon)
-createButton("Máy lag vl thì bật", 50, function()
+-- ⚡ Nút Fix Lag (Máy Lag VL)
+createButton("⚡ Máy Lag VL", Color3.fromRGB(0, 255, 0), function()
     loadstring(game:HttpGet("https://raw.githubusercontent.com/TurboLite/Script/main/FixLag.lua"))()
 end)
 
-createButton("Thập cẩm đb", 100, function()
+-- 🍱 Nút Thập Cẩm ĐB
+createButton("🍱 Thập Cẩm ĐB", Color3.fromRGB(255, 0, 0), function()
     loadstring(game:HttpGet("https://raw.githubusercontent.com/AnhDzaiScript/TuanAnhIOSNew/refs/heads/main/TuanAnhIOS-TongHop.Lua"))()
 end)
 
+-- Nút tắt/mở menu
+local toggleBtn = Instance.new("TextButton", gui)
+toggleBtn.Size = UDim2.new(0, 50, 0, 50)
+toggleBtn.Position = UDim2.new(0, 10, 0, 10)
+toggleBtn.Text = "🌹"
+toggleBtn.Font = Enum.Font.Code
+toggleBtn.TextSize = 28
+toggleBtn.TextColor3 = Color3.fromRGB(0, 255, 0)
+toggleBtn.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+toggleBtn.BorderColor3 = Color3.fromRGB(0, 255, 0)
+
+toggleBtn.MouseButton1Click:Connect(function()
+    main.Visible = not main.Visible
+end)
