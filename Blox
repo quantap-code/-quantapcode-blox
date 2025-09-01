@@ -1,0 +1,60 @@
+-- 🌹 Menu trong suốt + Toggle bằng ảnh 🌹
+local Players = game:GetService("Players")
+local lp = Players.LocalPlayer
+
+-- ScreenGui
+local gui = Instance.new("ScreenGui", lp:WaitForChild("PlayerGui"))
+gui.Name = "QuantapcodeMenu"
+gui.ResetOnSpawn = false
+
+-- Main Frame (menu trong suốt)
+local main = Instance.new("Frame", gui)
+main.Size = UDim2.new(0, 300, 0, 250)
+main.Position = UDim2.new(0.5, -150, 0.5, -125)
+main.BackgroundColor3 = Color4.fromRGB(0, 0, 0)
+main.BackgroundTransparency = 0.3 -- trong suốt
+main.Visible = false
+
+-- Toggle Button = ảnh
+local toggleImg = Instance.new("ImageButton", gui)
+toggleImg.Size = UDim2.new(0, 50, 0, 50)
+toggleImg.Position = UDim2.new(0, 10, 0, 10)
+toggleImg.BackgroundTransparency = 1
+toggleImg.Image = "rbxassetid://3926305904" -- icon menu
+
+-- Bấm vào toggle để mở/ẩn menu
+toggleImg.MouseButton1Click:Connect(function()
+    main.Visible = not main.Visible
+end)
+
+-- Tiêu đề menu
+local title = Instance.new("TextLabel", main)
+title.Size = UDim2.new(1, 0, 0, 40)
+title.BackgroundTransparency = 1
+title.Text = "🌹 Quantapcode Menu 🌹"
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.Font = Enum.Font.SourceSansBold
+title.TextSize = 20
+
+-- Hàm tạo nút
+local function createButton(name, posY, callback)
+    local btn = Instance.new("TextButton", main)
+    btn.Size = UDim2.new(1, -20, 0, 40)
+    btn.Position = UDim2.new(0, 10, 0, posY)
+    btn.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+    btn.Text = name
+    btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    btn.Font = Enum.Font.SourceSansBold
+    btn.TextSize = 18
+    btn.MouseButton1Click:Connect(callback)
+end
+
+-- 🌸 Các script loadstring (trừ mirinda, lemon)
+createButton("Máy lag vl thì bật", 50, function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/TurboLite/Script/main/FixLag.lua"))()
+end)
+
+createButton("Thập cẩm đb", 100, function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/AnhDzaiScript/TuanAnhIOSNew/refs/heads/main/TuanAnhIOS-TongHop.Lua"))()
+end)
+
